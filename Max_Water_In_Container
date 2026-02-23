@@ -1,0 +1,39 @@
+#brute force
+def MaxWaterInContainer(arr):
+    maxWater = 0
+    coordinates = []
+    for i in range(len(arr)): #left boundary
+        for j in range(i+1, len(arr)):
+            width = j-i
+            height = min(arr[j],arr[i])
+            area = width * height
+            if maxWater < area:
+                maxWater = area
+                coordinates = [arr[j],arr[i]]
+    return maxWater, coordinates
+
+
+print ("Max water container corrdinates and it's area is:", MaxWaterInContainer([1,8,6,2,5,4,8,3,7]))
+
+#optimized Solution
+
+def MaxWaterContainerOptimized(arr):
+    maxWater = 0
+    coordinates = []
+    left, right = 0, len(arr)-1
+
+    while left< right:
+        width = right- left
+        height = min(arr[left],arr[right])
+        area = width* height
+        if maxWater < area:
+                maxWater = area
+                coordinates = [arr[left],arr[right]]
+        if arr[left] < arr[right]:
+             left+=1
+        else:
+             right-=1
+    return maxWater, coordinates
+
+
+print ("Max water container corrdinates and it's area is:", MaxWaterContainerOptimized([1,8,6,2,5,4,8,3,7]))

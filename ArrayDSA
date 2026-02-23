@@ -1,0 +1,313 @@
+#Traversal an array 
+from collections import defaultdict
+
+
+print("1.Traversal an array")
+def Traversal(arr: int):
+    for x in range(len(arr)):
+        print(arr[x])
+
+array1 = [2,5,8,3,6,1,4,0]
+output = Traversal(array1)
+print(output)
+
+#Search in an array
+print("2.Search in an array")
+
+def SearchTarget(arr: int, target):
+    for x in range(len(arr)):
+        if arr[x] == target:
+            return x
+        
+found = SearchTarget(array1, 6)
+print("value found at index:", found)
+
+print("3. insert in an array")
+
+#insert in an array
+
+def insertValue(arr, value):
+    arr.append(value)
+    return arr
+
+array2 = insertValue(array1, 20)
+for i in range(len(array2)):
+    print(array2[i])
+
+# delete in an array
+print("4. delete from an array")
+
+def deleteValueByIndex(arr,index):
+     del arr[index]
+     print(arr)
+
+def deleteValue(arr,value):
+   if value in arr:
+        arr.remove(value)
+        print(arr)
+
+deleteValueByIndex(array1, 3)
+deleteValue(array1, 0)
+
+def LastValue(arr):
+    last = arr.pop()
+    print(last)
+
+LastValue(array1)
+
+#Linear Seaarch
+
+print("5. Binary Seaarch")
+
+def BinarySearch(arr, target):
+    low, high = 0, len(arr)-1
+    while low <=high:
+        mid = (high+low)//2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid +1
+        else:
+            high = mid-1
+    return -1
+num = [1,2,3,6,8,9]
+print(BinarySearch(num, 8))
+
+print("6. Largest Number")
+
+def LargestNumberInArray(arr):
+    max_value = arr[0]
+    for num in arr:
+        if num > max_value:
+            max_value = num
+    return max_value
+
+print(LargestNumberInArray(num))
+print("7. Reversed array")
+
+def reverseAnArray(arr):
+    n = len(num)
+    for i in range(len(arr)-1, -1, -1):
+        print(arr[i])
+
+#or
+def reverseByFuncofArray(arr):
+    n = len(num)
+    for i in reversed(arr):
+        print(i)
+
+#or
+
+def reverseAtAplace(arr):
+    arr.reverse()
+    print(arr)
+
+reverseAnArray(array1)
+print("8. Reversed 2 array")
+reverseAtAplace(array1)
+
+print("9.Reversed 3 array")
+
+reverseByFuncofArray(array1)
+print("10.Sorted or Not")
+
+def sortedOrnot(arr):
+    first = arr[0]
+    flag = True
+    for x in arr:
+        if x >= first:
+            first = x
+        else:
+            flag = False
+    return flag
+
+print(sortedOrnot(array1))
+
+print("11. remove duplicate")
+
+array3= [23,43,65,23,12,55,11,10,12,43,22,33]
+unique_arr = []
+seen = set()
+
+for num in array3:
+    if num not in seen:
+        unique_arr.append(num)
+        seen.add(num)
+
+print(unique_arr)
+
+print("12. zeros to end of array")
+
+array4 = [1,0,3,0,2,4,9,0,0,5,0]
+
+array4.sort()
+for x in reversed(array4):
+    print(x)
+    
+print("13. Missing Number in array")
+
+array5 = [1,2,3,4,5,7,8,9]
+n = len(array5)+1
+
+total = (n *(n+1))/2
+print(total - sum(array5))
+
+print("14. Rotate Right an array")
+
+def RightRotate(num, k):
+    k = k % len(num)
+    num = num[::-1]
+    num1 = num[:k][::-1]
+    num2 = num[k:][::-1]
+    return num1 +num2
+print (RightRotate(array5,3))
+
+
+def LeftRotate(num, k):
+    k = k% len(num)
+    num2 = num[k:][::-1]
+    num1 = num[:k][::-1]
+    return (num1 +num2)[::-1]
+
+print (LeftRotate(array5,3))
+
+
+def subarraySum(nums, k):
+        left = 0
+        right = left+1
+        count =0
+        while left <right and right < len(nums):
+            if nums[left] + nums[right] == k:
+                count+=1
+                left+=1
+                right+=1
+            elif nums[left] + nums[right] < k:
+                right+=1
+            else:
+                left+=1
+        if left == right and [left] == k:
+            count+=1
+        return count
+
+print(subarraySum([1,2,3], 3))
+def lengthOfLongestSubstring(s):
+        seen = set()
+        max_len = 0
+        count =0
+        for item in s:
+            if item in seen:
+                seen.clear()
+                count=0
+                seen.add(item)
+            else:
+                seen.add(item)
+                count+=1
+                max_len = max(max_len, count)
+        return max_len
+print(lengthOfLongestSubstring('aab'))
+
+def rearrangeArray(nums):
+        result = [0]*len(nums)
+        odd = 1
+        even = 0
+        i =0
+        while odd < len(nums):
+            if nums[i] >= 0:
+                result[even] = nums[i]
+                even+=2
+            else:
+                result[odd] = nums[i]
+                odd+=2
+            i+=1
+        return result
+
+print(rearrangeArray([-1,1]))
+
+
+
+def lengthOfLongestSubstring(s):
+        max_len = 0
+        count = 0
+        left = -1
+        right = 0
+        strs = list(s)
+        seen = set()
+        while left < right and right < len(strs):
+            if strs[right] not in seen:
+                seen.add(strs[right])
+                count+=1
+                right+=1
+            else:
+                count = 1
+                left +=1
+                right+=1
+                seen.clear()
+                seen.add(strs[left])
+            max_len = max(max_len, count)
+        return max_len
+
+
+print(lengthOfLongestSubstring('dvdf'))
+
+def findClosestElements(arr, k, x):
+        left = 0
+        right =len(arr)-k
+        while left < right:
+            mid = (left+right)//2
+
+            if x - arr[mid] > arr[mid+k]-x:
+                left = mid+1
+            else:
+                right = mid
+        return arr[left:left+k]
+print(findClosestElements([1,1,2,3,4,5], 4, -1))
+
+def containsNearbyDuplicate(nums, k):
+        seen = set()
+        for right in range(len(nums)):
+            if nums[right] in seen:
+                return True
+            seen.add(nums[right])
+            if len(seen) > k:
+                seen.remove(nums[right-k])
+
+
+        return False
+print(containsNearbyDuplicate([1,2,3,1,2,3]
+, 2))
+
+def lengthOfLongestSubstringKDistinct(s, k):
+        left = 0 
+        count = defaultdict(int)
+        max_len = 0
+        for right in range(len(s)):
+            count[s[right]] += 1
+            while len(count) > k:
+                count[s[left]] -= 1
+                if count[s[left]] == 0:
+                    del count[s[left]] 
+                left += 1
+            
+            max_len = max(max_len, right-left+1)
+        return max_len
+
+
+print(lengthOfLongestSubstringKDistinct('abaccc', 2))
+def lengthOfLongestSubstringKDistinct(self, s, k):
+       count = defaultdict()
+       left = 0
+       max_len = 0
+       for right in range(len(s)):
+            count[s[right]] += 1
+            while len(count) > k:
+                count[s[left]]-=1
+                if count[s[left]] ==0:
+                    del count[s[left]]
+                left+=1
+            max_len = max(max_len, right-left+1)
+       return max_len
+        
+
+
+
